@@ -1,5 +1,5 @@
 use bollard::models::BuildInfo;
-use bollard::query_parameters::BuildImageOptionsBuilder;
+use bollard::query_parameters::{BuildImageOptionsBuilder, InspectImageOptions};
 use bollard::Docker;
 
 use futures_util::stream::StreamExt;
@@ -111,7 +111,9 @@ async fn retrieve_config(
     let source_image = configurations.source_image.as_str();
     pull_image(docker, source_image).await;
 
-    let inspect = docker.inspect_image(source_image).await?;
+    let inspect = docker
+        .inspect_image(source_image, None::<InspectImageOptions>)
+        .await?;
 
     match inspect.config {
         Some(container_config) => Ok(ContainerConfigurations::from_container(container_config)),
