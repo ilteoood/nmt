@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 WORKDIR /builder
 COPY . .
 RUN ./scripts/binary.sh $TARGETARCH
